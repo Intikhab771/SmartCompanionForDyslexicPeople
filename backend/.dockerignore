@@ -1,0 +1,9 @@
+# Ignore everything
+*
+
+# Except these files
+!.dockerignore
+!Dockerfile
+!requirements.txt
+!app/
+!app/**

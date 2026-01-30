@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database (keep for local dev, but not in Docker)
+*.db
+data/*.db
+
+# Build outputs
+frontend/dist/
+backend/*.egg-info/
+
+# Testing
+coverage/
+.coverage
+htmlcov/
+
+# Docker
+.docker/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

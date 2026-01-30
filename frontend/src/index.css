@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+:root {
+  --font-default: 'Inter', system-ui, sans-serif;
+  --font-dyslexic: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+  --font-lexend: 'Lexend', sans-serif;
+}
+
+body {
+  font-family: var(--font-default);
+  @apply bg-gray-50 text-gray-900 antialiased;
+}
+
+/* Font Classes for Accessibility */
+body.font-dyslexic {
+  font-family: var(--font-dyslexic);
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+  line-height: 1.8;
+}
+
+body.font-lexend {
+  font-family: var(--font-lexend);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+/* High Contrast Mode */
+body.high-contrast {
+  @apply bg-black text-white;
+}
+
+body.high-contrast .card {
+  @apply bg-gray-900 border-white border-2;
+}
+
+body.high-contrast .btn-primary {
+  @apply bg-yellow-400 text-black font-bold;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  @apply outline-none ring-4 ring-primary-400 ring-offset-2;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Card component base */
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-lg p-6 transition-all duration-200;
+  }
+
+  .card:hover {
+    @apply shadow-xl;
+  }
+
+  .btn {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-200 
+           focus:outline-none focus:ring-4 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-500 text-white hover:bg-primary-600 
+           focus:ring-primary-400 active:bg-primary-700;
+  }
+
+  .btn-secondary {
+    @apply btn bg-gray-100 text-gray-700 hover:bg-gray-200 
+           focus:ring-gray-400 active:bg-gray-300;
+  }
+
+  .btn-success {
+    @apply btn bg-success-500 text-white hover:bg-success-600 
+           focus:ring-success-400 active:bg-success-700;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-gray-200 
+           focus:border-primary-400 focus:ring-4 focus:ring-primary-100
+           transition-all duration-200 text-lg;
+  }
+}
